@@ -1,0 +1,93 @@
+name: Build SideStore and LiveContainer+SideStore
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['patches/**', '.github/workflows/build.yml']
+
+permissions:
+  contents: read
+
+env:
+  SIDESTORE_COMMIT: 6c257acf15ef95a47759aaf4ff73819d5305d03a
+  LIVECONTAINER_COMMIT: 8db91242de6e8aba139bbb97dcd897dc7ea6294b
+
+jobs:
+  test:
+    name: Test SideSign patch
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.2"
+      - name: Clone SideSign submodule and apply patch
+        run: |
+          git clone https://github.com/LiveContainer/SideStore SideStore
+          git -C SideStore checkout "$SIDESTORE_COMMIT"
+          git -C SideStore submodule update --init Dependencies/SideSign
+          git -C SideStore/Dependencies/SideSign apply --check "$GITHUB_WORKSPACE/patches/SideSign.patch"
+          git -C SideStore/Dependencies/SideSign apply "$GITHUB_WORKSPACE/patches/SideSign.patch"
+      - run: swift test --package-path SideStore/Dependencies/SideSign
+
+  build:
+    name: Build IPAs
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.2"
+      - run: brew install ldid wget
+
+      - name: Clone sources and apply patches
+        run: |
+          git clone https://github.com/LiveContainer/SideStore SideStore
+          git -C SideStore checkout "$SIDESTORE_COMMIT"
+          git -C SideStore submodule update --init --recursive
+          git -C SideStore apply --check "$GITHUB_WORKSPACE/patches/SideStore.patch"
+          git -C SideStore apply "$GITHUB_WORKSPACE/patches/SideStore.patch"
+          git -C SideStore/Dependencies/SideSign apply --check "$GITHUB_WORKSPACE/patches/SideSign.patch"
+          git -C SideStore/Dependencies/SideSign apply "$GITHUB_WORKSPACE/patches/SideSign.patch"
+          git clone https://github.com/LiveContainer/LiveContainer LiveContainer
+          git -C LiveContainer checkout "$LIVECONTAINER_COMMIT"
+          git -C LiveContainer submodule update --init --recursive
+
+      - name: Build SideStore.ipa
+        run: |
+          make -C SideStore build fakesign ipa
+          unzip -p SideStore/SideStore.ipa 'Payload/SideStore.app/SideStore' > ss_packed
+          grep -aq 'SignInFailover' ss_packed
+
+      - name: Build LiveContainer
+        working-directory: LiveContainer
+        run: |
+          xcodebuild archive -archivePath archive -scheme LiveContainer \
+            -project LiveContainer.xcodeproj -sdk iphoneos -arch arm64 -configuration Release
+
+      - name: Bundle patched SideStore into LiveContainer+SideStore.ipa
+        working-directory: LiveContainer
+        env:
+          scheme: LiveContainer
+          archive_path: archive
+        run: |
+          url='https://github.com/LiveContainer/SideStore/releases/download/nightly/SideStore.ipa'
+          grep -qF "wget $url" .github/build_github.sh
+          sed -i '' "s|wget $url|cp \"$GITHUB_WORKSPACE/SideStore/SideStore.ipa\" SideStore.ipa|" .github/build_github.sh
+          if grep -qF "$url" .github/build_github.sh; then exit 1; fi
+          sh .github/build_github.sh
+          unzip -p LiveContainer+SideStore.ipa 'Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore' > packed
+          grep -aq 'SignInFailover' packed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SideStore
+          path: SideStore/SideStore.ipa
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveContainer+SideStore
+          path: LiveContainer/LiveContainer+SideStore.ipa
+          if-no-files-found: error
