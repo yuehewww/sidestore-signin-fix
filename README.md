@@ -6,13 +6,13 @@
 
 ## English
 
-Minimal, **zero-UI** patch repository and GitHub Actions workflow producing both:
+Minimal, **zero-UI** sign-in defect fixes for **SideStore** and **LiveContainer+SideStore**, providing two ready-to-install packages:
 - `SideStore.ipa` (standalone)
 - `LiveContainer+SideStore.ipa` (bundled)
 
-Download prebuilt IPAs from [Releases](https://github.com/yuehewww/sidestore-signin-fix/releases/latest) (verify with `SHA256SUMS.txt`), or fork this repository and run **Actions → Build SideStore and LiveContainer+SideStore**.
+Download the latest packages from [Releases](https://github.com/yuehewww/sidestore-signin-fix/releases/latest) and verify them with `SHA256SUMS.txt`.
 
-### Changes (no UI/copy edits, no local loopback edits)
+### Fixes (no UI/copy edits, no local loopback edits)
 - **`-20970`:** sends `capp: "Xcode"`, `X-Apple-Client-App-Name: Xcode`, and `X-Apple-I-Client-Bundle-Id: com.apple.dt.Xcode` on GrandSlam auth requests (`init` / `complete`).
 - **`HTTP 503`:** defaults to `<Mac OS X;...>`, normalizes saved `<macOS;` overrides, and aligns `User-Agent`.
 - **`-29004`:** clears `Keychain.identifier` with `adi.pb` on reset (without changing alert text), uses placeholder setup serial `C02000000000` when unset (auto-drops after 2 refusals or setup 4xx), ignores stale custom `Device Identifier` on retry attempts, and runs silent background failover across fresh identities and Mac Anisette servers (stopping immediately on wrong password, `-20970`, `429`, rate limits, or cancel).
@@ -28,7 +28,7 @@ Download prebuilt IPAs from [Releases](https://github.com/yuehewww/sidestore-sig
 
 ### Credits & disclaimer
 - Retry rules ported from [BariStore](https://github.com/barismd/BariStore) (MIT, see `LICENSE-BariStore`).
-- Unofficial build; not affiliated with or supported by SideStore, LiveContainer, or BariStore.
+- Unofficial release; not affiliated with or supported by SideStore, LiveContainer, or BariStore.
 - Do **not** submit AI-assisted PRs using these patches to `SideStore/SideStore` (respect its `AGENTS.md`).
 - Switch back to official releases once upstream ships a fix.
 
@@ -36,11 +36,11 @@ Download prebuilt IPAs from [Releases](https://github.com/yuehewww/sidestore-sig
 
 ## 简体中文
 
-极简、**零界面改动**的补丁仓库与 GitHub Actions 自动编译工作流，同时构建并发布以下两个安装包：
+针对 **SideStore** 与 **LiveContainer+SideStore** 的**零界面改动**登录问题修复版，同时提供以下两个安装包：
 - `SideStore.ipa`（独立版）
 - `LiveContainer+SideStore.ipa`（二合一组合版）
 
-可前往 [Releases 下载页](https://github.com/yuehewww/sidestore-signin-fix/releases/latest) 直接下载（建议用 `SHA256SUMS.txt` 核对校验码），也可以自行 Fork 本仓库，在 **Actions → Build SideStore and LiveContainer+SideStore** 云端构建。
+请前往 [Releases 下载页](https://github.com/yuehewww/sidestore-signin-fix/releases/latest) 直接下载，并使用 `SHA256SUMS.txt` 核对校验码。
 
 ### 修复内容（不增删按钮、不改文案/弹窗、不动本地回环）
 - **`-20970`：** 在 GrandSlam 登录请求（`init` / `complete`）中按 Xcode 规范补齐 `capp: "Xcode"`、`X-Apple-Client-App-Name: Xcode` 和 `X-Apple-I-Client-Bundle-Id: com.apple.dt.Xcode`。
@@ -58,6 +58,6 @@ Download prebuilt IPAs from [Releases](https://github.com/yuehewww/sidestore-sig
 
 ### 致谢与免责声明
 - 后台重试规则移植自 [BariStore](https://github.com/barismd/BariStore)（MIT 许可，见 `LICENSE-BariStore`）。
-- 非官方临时构建，与 SideStore、LiveContainer、BariStore 官方团队无关，也不受其支持。
+- 非官方临时版本，与 SideStore、LiveContainer、BariStore 官方团队无关，也不受其支持。
 - 请**不要**拿这些补丁去给 `SideStore/SideStore` 提交 AI 辅助的 PR（请尊重其 `AGENTS.md` 规范）。
 - 官方合并修复发版后，请及时切回官方版本。
