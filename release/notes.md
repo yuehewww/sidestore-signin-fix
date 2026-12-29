@@ -4,7 +4,7 @@
 
 ## English
 
-Unofficial builds of **SideStore** (`SideStore.ipa`) and **LiveContainer + SideStore** (`LiveContainer+SideStore.ipa`) with minimal, zero-UI sign-in defect fixes.
+Unofficial releases of **SideStore** (`SideStore.ipa`) and **LiveContainer + SideStore** (`LiveContainer+SideStore.ipa`) with minimal, zero-UI sign-in defect fixes.
 
 ### Fixes included
 - **`-20970` (Xcode app identity):** adds `capp: "Xcode"`, `X-Apple-Client-App-Name: Xcode`, and `X-Apple-I-Client-Bundle-Id: com.apple.dt.Xcode` on GrandSlam auth requests (`init` / `complete`).
@@ -18,8 +18,7 @@ Unofficial builds of **SideStore** (`SideStore.ipa`) and **LiveContainer + SideS
 - No local loopback / `EMProxy` / `WireGuard` changes.
 
 ### Before installing
-- Unofficial community patch build; not supported by SideStore, LiveContainer, or BariStore teams.
-- Both IPAs are built by GitHub Actions directly from the pinned upstream commits in `.github/workflows/build.yml` and the diffs in `patches/`.
+- Unofficial release; not supported by SideStore, LiveContainer, or BariStore teams.
 - Verify downloads against `SHA256SUMS.txt`. Switch back to official releases once upstream fixes land.
 - Video tutorials & updates: [小白工具间 (YouTube)](https://www.youtube.com/channel/UCfG7oJEPhSaCRJMT2YPGt6g)
 
@@ -27,7 +26,7 @@ Unofficial builds of **SideStore** (`SideStore.ipa`) and **LiveContainer + SideS
 
 ## 简体中文
 
-非官方的 **SideStore** 独立版（`SideStore.ipa`）与 **LiveContainer + SideStore** 二合一版（`LiveContainer+SideStore.ipa`）构建，仅包含极简、零界面改动的登录缺陷修复。
+非官方的 **SideStore** 独立版（`SideStore.ipa`）与 **LiveContainer + SideStore** 二合一版（`LiveContainer+SideStore.ipa`），仅包含极简、零界面改动的登录缺陷修复。
 
 ### 包含修复
 - **`-20970`（Xcode 客户端身份）：** 在 GrandSlam 登录请求（`init` / `complete`）中补齐 `capp: "Xcode"`、`X-Apple-Client-App-Name: Xcode`、`X-Apple-I-Client-Bundle-Id: com.apple.dt.Xcode`。
@@ -41,7 +40,6 @@ Unofficial builds of **SideStore** (`SideStore.ipa`) and **LiveContainer + SideS
 - 未改动任何本地回环 / `EMProxy` / `WireGuard` 功能。
 
 ### 安装前提醒
-- 非官方临时补丁构建，与 SideStore、LiveContainer、BariStore 官方团队无关，也不受其支持。
-- 两个 IPA 均由 GitHub Actions 直接从 `.github/workflows/build.yml` 锁定的上游 commit 和 `patches/` 补丁编译产出。
+- 非官方临时版本，与 SideStore、LiveContainer、BariStore 官方团队无关，也不受其支持。
 - 下载后请用 `SHA256SUMS.txt` 核对校验码；官方合并发版后请及时切回官方版本。
 - 视频教程与更新：[小白工具间（YouTube 频道）](https://www.youtube.com/channel/UCfG7oJEPhSaCRJMT2YPGt6g)
